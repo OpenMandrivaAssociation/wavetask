@@ -39,6 +39,13 @@ BuildRequires:	cmake(LibTaskManager)
 BuildRequires:	cmake(LibNotificationManager)
 BuildRequires:	cmake(KSysGuard)
 BuildRequires:	cmake(KWin)
+# KWinConfig requires Wayland Server, epoxy, libdrm and Vulkan.
+# cmake(Wayland), cmake(epoxy) and cmake(Vulkan) are provided by
+# extra-cmake-modules and cmake, which do not ship the libraries.
+BuildRequires:	pkgconfig(wayland-server)
+BuildRequires:	pkgconfig(epoxy)
+BuildRequires:	pkgconfig(libdrm)
+BuildRequires:	pkgconfig(vulkan)
 Requires:	plasma-desktop
 Requires:	plasma-workspace
 BuildSystem:	cmake
