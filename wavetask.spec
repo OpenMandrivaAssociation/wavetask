@@ -29,7 +29,10 @@ BuildRequires:	cmake(KF6KIO)
 BuildRequires:	cmake(KF6Bookmarks)
 BuildRequires:	cmake(KF6GlobalAccel)
 BuildRequires:	cmake(KF6XmlGui)
-BuildRequires:	cmake(Plasma)
+# KF5 KDELibs4Support provides an unversioned cmake(Plasma), and an
+# unversioned provide satisfies a versioned require. That package has
+# no PlasmaConfig.cmake. PlasmaQuick >= 6.8 is only lib64Plasma-devel.
+BuildRequires:	cmake(PlasmaQuick) >= 6.8
 BuildRequires:	cmake(PlasmaActivities)
 BuildRequires:	cmake(PlasmaActivitiesStats)
 BuildRequires:	cmake(LibTaskManager)
